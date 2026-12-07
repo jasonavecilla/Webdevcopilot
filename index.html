@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J.A.R.V.I.S. // Offline Web Dev Co-Pilot (Trainable Neural HUD)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="hud-grid-bg"></div>
+
+  <!-- TOP STATUS BAR -->
+  <header class="hud-topbar">
+    <div class="brand-cluster">
+      <div class="arc-mini"></div>
+      <div>
+        <h1>J.A.R.V.I.S. // WEB DEV CO-PILOT</h1>
+        <span class="sub-tag">STARK INDUSTRIES • LOCAL NEURAL ENGINE v4.2 • ZERO-API OFFLINE MODE</span>
+      </div>
+    </div>
+
+    <div class="hud-telemetry-strip">
+      <div class="tele-pill">
+        <span class="tele-label">API STATUS</span>
+        <span class="tele-val offline-ok">DISCONNECTED (100% LOCAL)</span>
+      </div>
+      <div class="tele-pill">
+        <span class="tele-label">SYNAPSES</span>
+        <span class="tele-val" id="synapseCount">0</span>
+      </div>
+      <div class="tele-pill">
+        <span class="tele-label">LOCAL TIME</span>
+        <span class="tele-val" id="hudClock">--:--:--</span>
+      </div>
+      <button class="hud-btn accent" id="openTrainModalBtn">+ TRAIN AI BRAIN</button>
+      <button class="hud-btn" id="voiceToggleBtn">VOICE: ON</button>
+    </div>
+  </header>
+
+  <!-- MAIN 3-COLUMN HUD WORKSPACE -->
+  <main class="hud-workspace">
+    <!-- LEFT COLUMN: ARC REACTOR + TELEMETRY + LOCAL AI CHAT -->
+    <section class="hud-panel left-col">
+      <div class="panel-header">
+        <span>NEURAL CORE &amp; TELEMETRY</span>
+        <span class="status-dot"></span>
+      </div>
+
+      <!-- Radial Telemetry & Arc Reactor -->
+      <div class="reactor-deck">
+        <div class="gauge-box">
+          <svg viewBox="0 0 100 100" class="radial-svg">
+            <circle cx="50" cy="50" r="40" class="ring-bg" />
+            <circle cx="50" cy="50" r="40" class="ring-fill" id="confRing" stroke-dasharray="251.2" stroke-dashoffset="50" />
+          </svg>
+          <div class="gauge-text">
+            <strong id="confScore">94%</strong>
+            <span>MATCH</span>
+          </div>
+        </div>
+
+        <div class="arc-reactor-core" id="arcCore" title="Click for System Diagnostic">
+          <div class="arc-ring r1"></div>
+          <div class="arc-ring r2"></div>
+          <div class="arc-ring r3"></div>
+          <div class="arc-center">CORE</div>
+        </div>
+
+        <div class="gauge-box">
+          <svg viewBox="0 0 100 100" class="radial-svg">
+            <circle cx="50" cy="50" r="40" class="ring-bg" />
+            <circle cx="50" cy="50" r="40" class="ring-fill" id="memRing" stroke-dasharray="251.2" stroke-dashoffset="180" />
+          </svg>
+          <div class="gauge-text">
+            <strong id="memUsage">12KB</strong>
+            <span>BRAIN</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Web Dev Guardrail Banner -->
+      <div class="guardrail-bar">
+        <span>GUARDRAIL:</span> STRICTLY WEB DEV, UI/UX &amp; FRONTEND ARCHITECTURE
+      </div>
+
+      <!-- Chat Feed -->
+      <div class="chat-feed" id="chatFeed"></div>
+
+      <!-- Prompt Input + Dictation -->
+      <form class="chat-input-bar" id="chatForm">
+        <button type="button" class="icon-btn" id="micBtn" title="Voice Dictation">MIC</button>
+        <input type="text" id="userPrompt" placeholder="Ask J.A.R.V.I.S. (e.g., 'gawa ng navbar', 'hero section', 'pricing')..." autocomplete="off" />
+        <button type="submit" class="hud-btn accent">EXEC</button>
+      </form>
+    </section>
+
+    <!-- CENTER COLUMN: DRAGGABLE FUNCTION & DESIGN SUGGESTIONS -->
+    <section class="hud-panel center-col">
+      <div class="panel-header">
+        <span>DRAGGABLE MODULE CARDS</span>
+        <span class="hint-tag">DRAG TO CODE OR LIVE VIEW</span>
+      </div>
+
+      <div class="filter-tabs" id="categoryTabs">
+        <button class="tab-btn active" data-cat="all">ALL</button>
+        <button class="tab-btn" data-cat="layout">LAYOUT</button>
+        <button class="tab-btn" data-cat="ui">UI / HUD</button>
+        <button class="tab-btn" data-cat="logic">JS LOGIC</button>
+        <button class="tab-btn" data-cat="custom">TRAINED</button>
+      </div>
+
+      <div class="suggestions-container" id="suggestionsContainer"></div>
+
+      <!-- Quick GitHub CLI Sync -->
+      <div class="cli-box">
+        <div class="cli-header">
+          <span>AUTO-SYNCED GITHUB CLI</span>
+          <button class="mini-btn" id="copyCliBtn">COPY</button>
+        </div>
+        <pre id="gitCliOutput">git add .
+git commit -m "feat: update UI via JARVIS Offline Co-Pilot"
+git push -u origin main</pre>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: MULTI-FILE CODE EDITOR + LIVE VIEW SANDBOX -->
+    <section class="hud-panel right-col">
+      <div class="panel-header">
+        <div class="file-tabs" id="fileTabs">
+          <button class="file-tab active" data-file="html">index.html</button>
+          <button class="file-tab" data-file="css">styles.css</button>
+          <button class="file-tab" data-file="js">app.js</button>
+          <button class="file-tab" data-file="preview">LIVE VIEW</button>
+        </div>
+
+        <div class="viewport-controls" id="viewportControls" style="display:none;">
+          <button class="vp-btn active" data-vp="100%">DESKTOP</button>
+          <button class="vp-btn" data-vp="768px">TABLET</button>
+          <button class="vp-btn" data-vp="375px">MOBILE</button>
+        </div>
+      </div>
+
+      <!-- Code Editor Dropzone -->
+      <div class="editor-wrapper" id="editorWrapper">
+        <div class="drop-overlay" id="editorDropZone">
+          <textarea id="codeEditor" spellcheck="false"></textarea>
+        </div>
+        <div class="editor-footer">
+          <span id="cursorStatus">TARGET: index.html • READY FOR DRAG-DROP</span>
+          <div>
+            <button class="mini-btn" id="resetProjectBtn">RESET</button>
+            <button class="mini-btn accent" id="downloadProjectBtn">EXPORT HTML</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live View Dropzone -->
+      <div class="preview-wrapper" id="previewWrapper" style="display:none;">
+        <div class="preview-stage" id="previewDropZone">
+          <iframe id="livePreviewFrame" title="Live Sandbox"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- TRAINABLE AI BRAIN MODAL -->
+  <div class="modal-backdrop" id="trainModal" style="display:none;">
+    <div class="hud-modal">
+      <div class="panel-header">
+        <span>TRAIN LOCAL NEURAL ENGINE (ZERO-API)</span>
+        <button class="mini-btn" id="closeTrainModalBtn">X</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Teach J.A.R.V.I.S. custom Taglish/English prompts and code modules. All weights are saved locally in your browser's <code>localStorage</code>.</p>
+
+        <form id="trainForm" class="train-form">
+          <label>Trigger Keywords / Prompt Phrases (comma-separated)</label>
+          <input type="text" id="trainTriggers" placeholder="e.g., gawa ng footer, minimalist footer, contact footer" required />
+
+          <div class="form-row">
+            <div>
+              <label>Module Title</label>
+              <input type="text" id="trainTitle" placeholder="e.g., Minimalist Portfolio Footer" required />
+            </div>
+            <div>
+              <label>Target File</label>
+              <select id="trainTarget">
+                <option value="html">index.html</option>
+                <option value="css">styles.css</option>
+                <option value="js">app.js</option>
+              </select>
+            </div>
+          </div>
+
+          <label>J.A.R.V.I.S. Spoken/Chat Response</label>
+          <input type="text" id="trainResponse" placeholder="e.g., Deploying custom minimalist footer module to workspace, Sir." required />
+
+          <label>Code Snippet (HTML / CSS / JS)</label>
+          <textarea id="trainCode" rows="5" placeholder="<footer class='site-footer'>...</footer>" required></textarea>
+
+          <div class="modal-actions">
+            <button type="submit" class="hud-btn accent">SAVE TO NEURAL MEMORY</button>
+            <button type="button" class="hud-btn" id="exportBrainBtn">EXPORT BRAIN (.JSON)</button>
+            <label class="hud-btn file-upload-label">
+              IMPORT BRAIN (.JSON)
+              <input type="file" id="importBrainInput" accept=".json" hidden />
+            </label>
+          </div>
+        </form>
+
+        <div class="trained-list-box">
+          <h4>ACTIVE NEURAL SYNAPSES (<span id="modalSynapseCount">0</span>)</h4>
+          <div id="trainedSynapsesList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
